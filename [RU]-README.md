@@ -1,11 +1,11 @@
 Asset
 =====
-#### Asset Compiler for Laravel 4
+#### Asset Compiler для Laravel 4
 [Composer package](https://packagist.org/packages/serafim/asset)
 
 
-### Installation
-1) Insert package name inside your `composer.json` file and update composer vendors.
+### Установка
+1) Добавить имя пакета в ваш `composer.json` файл и обновить зависимости composer'а (composer update)
 ```json
 {
     "require": {
@@ -14,14 +14,14 @@ Asset
 }
 ```
 
-2) Add provider line inside `config/app.php`
+2) Добавить провайдер в `config/app.php`
 ```
 'Asset\Provider\AssetServiceProvider'
 ```
 
 
-### Usage
-1) Make Asset directories:
+### Использование
+1) Создать каталоги с ассетами, например:
 ```
 app/
     assets/
@@ -29,9 +29,9 @@ app/
         stylesheets/
     
 ```
-\*directory names may be different, but it is recommended naming
+\*Имена каталогов и их расположение могут быть любыми, но данный подход рекомендованный к использованию.
 
-2) Include inside your blade template
+2) Внутри вашего blade шаблона:
 ```html
 <!doctype html>
 <html>
@@ -45,49 +45,49 @@ app/
 </html>
 ```
 
-3) Refresh page and see result
+3) Перезагрузите страницу и наблюдайте результат
 
 
-### Manifest syntax
-You can collect several files into one, using a special syntax inclusions within files.
+### Синтаксис манифестов
+Вы можете собирать несколько файлов в один, используя специальный синтаксис внутри ваших файлов
 ```js
 // = require filename.js
 // = require path/to/file.coffee 
 
-Some features not implemented yet:
+Функционал, который пока не реализован:
 // = require all/path/*
 // = require all/path/recursive/**
 // = require all/files/with/extension/*.js
 ```
 
 
-### Serialization interface
+### Методы отображения:
 
-Read manifest recursively (inside included files)
+Проверять включения синтаксиса манифеста внутри всех включённых файлов, рекурсивно
 ```php
 ->make('path/to/file' [, bool $includeRecursive = false]);
 ```
 
-Return inline tag (example: `<style>body{}</style>`)
+Отобразить внутри "инлайнового" тега (например: `<style>body{}</style>`)
 ```php
 ->make('path/to/file')->getInline([array $htmlAttributes = array()]);
 ```
 
-Return full asset path (example: `/var/www/public/asset/hash.js`)
+Вернуть полный путь к скомпилированному файлу (например: `/var/www/public/asset/hash.js`)
 ```php
 ->make('path/to/file')->getSourcesPath();
 ```
 
-Return sources
+Вернуть только сами исходники (без тегов)
 ```php
 ->make('path/to/file')->getSources();
 ```
 
-Return link tag (example: `<script src="path/to/compiled.file.js"></script>`)
+Вернуть в виде ссылки на файл (например: `<script src="path/to/[md5_hash]_compiled.file.js"></script>`)
 ```php
 ->make('path/to/file')->getLink([array $htmlAttributes = array()]);
 
-// alias: ->__toString();
+// alias: ->__toString(); - т.е. вызывается по умолчанию
 ```
 
 
