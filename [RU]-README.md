@@ -1,11 +1,17 @@
 Asset
 =====
-#### Asset Compiler для Laravel 4
-[Composer package](https://packagist.org/packages/serafim/asset)
+[packagist.org](https://packagist.org/packages/serafim/asset)
 
+### Доступные расширения
+ - css
+ - js
+ - scss
+ - sass
+ - less
+ - coffee
 
 ### Установка
-1) Добавить имя пакета в ваш `composer.json` файл и обновить зависимости composer'а (composer update)
+1) Добавить следующие строчки в ваш `composer.json` файл и обновите зависимости:
 ```json
 {
     "require": {
@@ -16,12 +22,15 @@ Asset
 
 2) Добавить провайдер в `config/app.php`
 ```
-'Asset\Provider\AssetServiceProvider'
+'Serafim\Asset\Laravel\AssetServiceProvider'
+```
+и алиас
+```
+'Asset' => 'Serafim\Asset\Laravel\AssetFacade'
 ```
 
-
 ### Использование
-1) Создать каталоги с ассетами, например:
+1) Создайте директории для ассетов
 ```
 app/
     assets/
@@ -29,68 +38,70 @@ app/
         stylesheets/
     
 ```
-\*Имена каталогов и их расположение могут быть любыми, но данный подход рекомендованный к использованию.
+\*Название и расположение может быть другим, но рекомендуется к использованию именно такая структура
 
-2) Внутри вашего blade шаблона:
+2) Внутри ваших blade шаблонов
 ```html
 <!doctype html>
 <html>
 <head>
     <title>Example</title>
-    {{app('asset')->make('javascripts/file.js')}}
-    {{app('asset')->make('stylesheets/some.scss')}}
+    {{asset_link('javascripts/file.js')}}
+    {{asset_link('stylesheets/some.scss')}}
 </head>
 <body>
 </body>
 </html>
 ```
 
-3) Перезагрузите страницу и наблюдайте результат
+3) Перезагрузить страницу и увидеть результат. Это всё!
 
 
 ### Синтаксис манифестов
-Вы можете собирать несколько файлов в один, используя специальный синтаксис внутри ваших файлов
+Вы можете собрать несколько файлов в один, используя специальный синтаксис манифестов
 ```js
+// Подключить один файл
 // = require filename.js
-// = require path/to/file.coffee 
 
-Функционал, который пока не реализован:
+// И ещё один
+// = require path/to/file.coffee
+
+// Подключить все файлы в директории
 // = require all/path/*
+
+// Подключить рекурсивно все файлы в директории
 // = require all/path/recursive/**
+
+// Подключить все файлы с требуемым расширением
 // = require all/files/with/extension/*.js
+
+// Рекурсивно подключить все файлы с требуемым расширением
+// = require all/files/with/extension/**.js
 ```
 
 
-### Методы отображения:
+### Интерфейс сериализации
 
-Проверять включения синтаксиса манифеста внутри всех включённых файлов, рекурсивно
+Прочитать манифест и получить в виде ссылки (например: `<script src="path/to/compiled.file.js"></script>`)
 ```php
-->make('path/to/file' [, bool $includeRecursive = false]);
+Asset::make('path/to/file.any'); 
+// или
+Asset::make('path/to/file')->getLink([array $htmlAttributes = array()]); // alias: ->__toString();
+// или 
+asset_link('path/to/file', [array $htmlAttributes = array()])
 ```
 
-Отобразить внутри "инлайнового" тега (например: `<style>body{}</style>`)
+Вставить в виде исходного кода (например: `<style>body{}</style>`)
 ```php
-->make('path/to/file')->getInline([array $htmlAttributes = array()]);
+Asset::make('path/to/file')->getInline([array $htmlAttributes = array()]);
+// или 
+asset_source('path/to/file', [array $htmlAttributes = array()])
 ```
 
-Вернуть полный путь к скомпилированному файлу (например: `/var/www/public/asset/hash.js`)
+Получить исходный код
 ```php
-->make('path/to/file')->getSourcesPath();
+Asset::make('path/to/file')->getSources();
 ```
-
-Вернуть только сами исходники (без тегов)
-```php
-->make('path/to/file')->getSources();
-```
-
-Вернуть в виде ссылки на файл (например: `<script src="path/to/[md5_hash]_compiled.file.js"></script>`)
-```php
-->make('path/to/file')->getLink([array $htmlAttributes = array()]);
-
-// alias: ->__toString(); - т.е. вызывается по умолчанию
-```
-
-
 
 
 
