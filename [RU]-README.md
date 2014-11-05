@@ -30,9 +30,11 @@ Asset
 ```
 
 ### Конфигурация
-```php artisan config:publish serafim/asset```
+`php artisan config:publish serafim/asset`
+
 Файл конфигурации выглядит следующим образом:
-```
+
+```php
 return [
     // Включение или отключение перманентного кеширования файлов
     'cache'     => (bool)App::environment('production'),
