@@ -182,7 +182,7 @@ app/
 ```php
 Asset::make('path/to/file.any'); 
 // или
-Asset::make('path/to/file')->getLink([array $htmlAttributes = array()]); // alias: ->__toString();
+Asset::make('path/to/file')->toLink([array $htmlAttributes = array()]); // alias: ->__toString();
 // или 
 asset_link('path/to/file', [array $htmlAttributes = array()])
 ```
