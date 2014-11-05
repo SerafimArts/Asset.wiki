@@ -189,7 +189,7 @@ asset_link('path/to/file', [array $htmlAttributes = array()])
 
 Вставить в виде исходного кода (например: `<style>body{}</style>`)
 ```php
-Asset::make('path/to/file')->getInline([array $htmlAttributes = array()]);
+Asset::make('path/to/file')->toInline([array $htmlAttributes = array()]);
 // или 
 asset_source('path/to/file', [array $htmlAttributes = array()])
 ```
