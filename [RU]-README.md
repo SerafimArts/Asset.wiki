@@ -180,21 +180,21 @@ app/
 
 Прочитать манифест и получить в виде ссылки (например: `<script src="path/to/compiled.file.js"></script>`)
 ```php
-Asset::make('path/to/file.any'); 
+Asset::make('path/to/file.ext'); 
 // или
-Asset::make('path/to/file')->toLink([array $htmlAttributes = array()]); // alias: ->__toString();
+Asset::make('path/to/file.ext')->toLink([array $htmlAttributes = array()]); // alias: ->__toString();
 // или 
-asset_link('path/to/file', [array $htmlAttributes = array()])
+asset_link('path/to/file.ext', [array $htmlAttributes = array()])
 ```
 
 Вставить в виде исходного кода (например: `<style>body{}</style>`)
 ```php
-Asset::make('path/to/file')->toInline([array $htmlAttributes = array()]);
+Asset::make('path/to/file.ext')->toInline([array $htmlAttributes = array()]);
 // или 
-asset_source('path/to/file', [array $htmlAttributes = array()])
+asset_source('path/to/file.ext', [array $htmlAttributes = array()])
 ```
 
 Получить исходный код
 ```php
-Asset::make('path/to/file')->getSources();
+Asset::make('path/to/file.ext')->getSources();
 ```
