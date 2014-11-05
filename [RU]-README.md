@@ -29,6 +29,60 @@ Asset
 'Asset' => 'Serafim\Asset\Facade'
 ```
 
+### Конфигурация
+```php artisan config:publish serafim/asset```
+Файл конфигурации выглядит следующим образом:
+```
+return [
+    // Включение или отключение перманентного кеширования файлов
+    'cache'     => (bool)App::environment('production'),
+
+    // Способ генерации путей (advanced - 26/0d/4fd6262eb7741ac1-manifest.js, default - 260d4fd6262eb7741ac1-manifest.js)
+    'publish'   => 'advanced',
+
+    // Каталоги, где производить поиск файлов (при вызове метода make или вызове функций asset_link\asset_source)
+    'paths'     => [
+        app_path('assets'),
+        app_path('assets/javascripts'),
+        app_path('assets/stylesheets'),
+        base_path('lib/assets'),
+        base_path('lib/assets/javascripts'),
+        base_path('lib/assets/stylesheets'),
+    ],
+
+    // публичная директория
+    'public' => public_path('assets'),
+
+    // URL адрес 
+    'url' => URL::to('/assets'),
+
+    // драйвера для файлов (название_класса => [расширение])
+    'drivers' => [
+        'Serafim\\Asset\\Driver\\CoffeePhpDriver'   => ['coffee'],
+        'Serafim\\Asset\\Driver\\JsDriver'          => ['js'],
+
+        'Serafim\\Asset\\Driver\\ScssPhpDriver'     => ['scss'],
+        'Serafim\\Asset\\Driver\\SassPhpDriver'     => ['sass'],
+        'Serafim\\Asset\\Driver\\LessPhpDriver'     => ['less'],
+        'Serafim\\Asset\\Driver\\CssPhpDriver'      => ['css'],
+    ],
+
+    // сериализаторы для исходящих файлов (расширение => название_класса)
+    'output' => [
+        'js'    => 'Serafim\\Asset\\Serialize\\JsSerialize',
+        'css'   => 'Serafim\\Asset\\Serialize\\CssSerialize',
+    ],
+
+    // минификаторы (пока не реализовано)
+    'minify' => [
+        'enable'      => (bool)App::environment('production'),
+        'javascripts' => 'Serafim\\Asset\\Minify\\JsNativeMinify',
+        'stylesheets' => 'Serafim\\Asset\\Minify\\CssNativeMinify',
+    ],
+];
+```
+
+
 ### Использование
 1) Создайте директории для ассетов
 ```
