@@ -10,6 +10,9 @@ Asset
  - less (нативный php драйвер)
  - coffee (нативный php драйвер)
 
+### Доступные фреймворки
+ - Scss Compass (http://compass-style.org) -"serafim/scssphp-compass"
+
 ### Установка
 1) Добавить следующие строчки в ваш `composer.json` файл и обновите зависимости:
 ```json
@@ -38,6 +41,9 @@ Asset
 return [
     // Включение или отключение перманентного кеширования файлов
     'cache'     => (bool)App::environment('production'),
+
+    // Уровень сжатия публичных файлов (-1 отменяет публикацию gzip)
+    'gzip'      => (bool)App::environment('production')?5:-1;
 
     // Способ генерации путей (advanced - 26/0d/4fd6262eb7741ac1-manifest.js, default - 260d4fd6262eb7741ac1-manifest.js)
     'publish'   => 'advanced',
@@ -197,4 +203,37 @@ asset_source('path/to/file.ext', [array $htmlAttributes = array()])
 Получить исходный код
 ```php
 Asset::make('path/to/file.ext')->getSources();
+```
+
+### Публикация Gzip
+
+По умолчанию сервера умеют передавать файлы с gzip сжатием, обычно это делается налету, но можно настроить сервер так, что бы вместо передачи исходных файлов в gzip формате он читал уже существующие из файловой системы.
+
+##### Apache
+`.htaccess` (Laravel 4.2)
+```htaccess
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews
+    </IfModule>
+
+    RewriteEngine On
+
+    # Redirect Trailing Slashes...
+    RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+    RewriteCond %{HTTP:Accept-encoding} gzip
+    RewriteCond %{REQUEST_FILENAME}\.gz -s
+    RewriteRule ^(.*)\.(css|js|ttf|woff) $1\.$2\.gz [QSA]
+    RewriteRule \.css\.gz$ - [T=text/css,E=no-gzip:1,E=FORCE_GZIP]
+    RewriteRule \.js\.gz$ - [T=text/javascript,E=no-gzip:1,E=FORCE_GZIP]
+    RewriteRule \.woff\.gz$ - [T=application/font-woff,E=no-gzip:1,E=FORCE_GZIP]
+    RewriteRule \.ttf\.gz$ - [T=application/x-font-ttf,E=no-gzip:1,E=FORCE_GZIP]
+    Header set Content-Encoding gzip env=FORCE_GZIP
+
+    # Handle Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
 ```
