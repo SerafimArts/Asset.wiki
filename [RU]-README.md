@@ -27,10 +27,39 @@ Asset
 ```
 'Serafim\Asset\AssetServiceProvider'
 ```
-и алиас
+и алиас (опционально)
 ```
 'Asset' => 'Serafim\Asset\Facade'
 ```
+
+
+### Использование
+1) Создайте директории для ассетов
+```
+app/
+    assets/
+        javascripts/
+        stylesheets/
+    
+```
+\*Название и расположение может быть другим, но рекомендуется к использованию именно такая структура
+
+2) Внутри ваших blade шаблонов
+```html
+<!doctype html>
+<html>
+<head>
+    <title>Example</title>
+    {{asset_link('javascripts/file.js')}}
+    {{asset_link('stylesheets/some.scss')}}
+</head>
+<body>
+</body>
+</html>
+```
+
+3) Перезагрузить страницу и увидеть результат. Это всё!
+
 
 ### Конфигурация
 `php artisan config:publish serafim/asset`
@@ -89,35 +118,6 @@ return [
     ],
 ];
 ```
-
-
-### Использование
-1) Создайте директории для ассетов
-```
-app/
-    assets/
-        javascripts/
-        stylesheets/
-    
-```
-\*Название и расположение может быть другим, но рекомендуется к использованию именно такая структура
-
-2) Внутри ваших blade шаблонов
-```html
-<!doctype html>
-<html>
-<head>
-    <title>Example</title>
-    {{asset_link('javascripts/file.js')}}
-    {{asset_link('stylesheets/some.scss')}}
-</head>
-<body>
-</body>
-</html>
-```
-
-3) Перезагрузить страницу и увидеть результат. Это всё!
-
 
 ### Синтаксис манифестов
 Вы можете собрать несколько файлов в один, используя специальный синтаксис манифестов.
